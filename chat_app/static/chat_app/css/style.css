@@ -1,0 +1,36 @@
+body{
+    background: linear-gradient(to right, #141e30, #243b55);
+    min-height: 100vh;
+    
+}
+
+.navbar{
+    box-shadow: 0px 2px 10px rgba(0,0,0,0.4);
+}
+
+.nav-link{
+    color: white !important;
+    font-weight: 500;
+}
+
+.nav-link:hover{
+    color: yellow !important;
+}
+
+.navbar-brand{
+    font-size: 28px;
+}
+
+footer {
+    margin-top: auto;
+
+}
+
+.msg-area {
+    height: 400px;
+    overflow-y: auto;
+}
+
+.cont{
+    max-width: 70%;
+}

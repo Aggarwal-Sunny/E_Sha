@@ -1,0 +1,28 @@
+{% extends 'chat_app/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text center text-light mt-5">
+        Chat Rooms
+    </h1>
+    <div class="row row-cols-2">
+        {% for room in rooms %}
+        <div class="col-md-4 mb-4">
+            <div class="card text-light bg-dark shadow p-3 rounded">
+                <h3>
+                    {{room.name|upper}}
+                </h3>
+                <p class="text-secondary">
+                    Created_at
+                    {{room.created_at}}
+                </p>
+                <a href="{% url 'room_detail' room.id %}" class="btn btn-primary">Join Room</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+
+</div>
+
+{% endblock %}
