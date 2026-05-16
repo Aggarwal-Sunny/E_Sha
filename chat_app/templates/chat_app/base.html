@@ -1,15 +1,28 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E_esha</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <title>E_Sha</title>
+
     {% load static %}
-    <link rel="stylesheet" href="{% static 'chat_app/css/style.css' %}">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet"
+          href="{% static 'chat_app/css/style.css' %}">
+
 </head>
+
 <body>
+
+<!-- ================= NAVBAR ================= -->
+
 <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
 
     <div class="container">
@@ -18,7 +31,7 @@
         <a class="navbar-brand d-flex align-items-center fw-bold text-warning"
            href="{% url 'home' %}">
 
-            <img src="{% static 'chat_app/images/chatlogo.jpg' %}" 
+            <img src="{% static 'chat_app/images/chatlogo.jpg' %}"
                  alt="Chat Logo"
                  width="42"
                  height="42"
@@ -29,20 +42,25 @@
         </a>
 
         <!-- Toggle Button -->
-        <button class="navbar-toggler"
+        <button class="navbar-toggler border-0 shadow-none"
                 type="button"
                 data-bs-toggle="collapse"
-                data-bs-target="#navbarSupportedContent">
+                data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
 
             <span class="navbar-toggler-icon"></span>
 
         </button>
 
-        <!-- Navbar Links -->
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <!-- Navbar Content -->
+        <div class="collapse navbar-collapse"
+             id="navbarSupportedContent">
 
-            <ul class="navbar-nav ms-auto align-items-lg-center">
+            <ul class="navbar-nav ms-auto align-items-lg-center text-center">
 
+                <!-- Home -->
                 <li class="nav-item">
                     <a class="nav-link active px-3"
                        href="{% url 'home' %}">
@@ -52,12 +70,15 @@
 
                 {% if request.user.is_authenticated %}
 
-                 <li class="nav-item">
-                    <a href="{% url 'rooms' %}" class="nav-link">
+                <!-- Rooms -->
+                <li class="nav-item">
+                    <a href="{% url 'rooms' %}"
+                       class="nav-link px-3">
                         Rooms
                     </a>
                 </li>
 
+                <!-- Username -->
                 <li class="nav-item">
                     <a class="nav-link px-3"
                        href="#">
@@ -65,15 +86,23 @@
                     </a>
                 </li>
 
+                <!-- Logout -->
                 <li class="nav-item">
-                    <a class="btn btn-warning ms-lg-3 px-4 border-0"
+                    <a class="btn btn-warning
+                              ms-lg-3
+                              mt-2 mt-lg-0
+                              px-4
+                              border-0"
                        href="{% url 'logout' %}">
+
                         Logout
+
                     </a>
                 </li>
 
                 {% else %}
 
+                <!-- Signup -->
                 <li class="nav-item">
                     <a class="nav-link px-3"
                        href="{% url 'signup' %}">
@@ -81,10 +110,18 @@
                     </a>
                 </li>
 
+                <!-- Login -->
                 <li class="nav-item">
-                    <a class="btn btn-light text-success ms-lg-3 px-4 border-0"
+                    <a class="btn btn-light
+                              text-success
+                              ms-lg-3
+                              mt-2 mt-lg-0
+                              px-4
+                              border-0"
                        href="{% url 'login' %}">
+
                         Login
+
                     </a>
                 </li>
 
@@ -98,27 +135,35 @@
 
 </nav>
 
+<!-- ================= ALERT MESSAGES ================= -->
+
 <div class="container mt-3">
 
     {% for message in messages %}
 
-        <div class="alert alert-warning  alert-dismissible fade show" role="alert">
+    <div class="alert alert-warning alert-dismissible fade show"
+         role="alert">
 
-            {{ message }}
+        {{ message }}
 
-            <button type="button"
-                    class="btn-close border-0 shadow-none"
-                    data-bs-dismiss="alert">
-            </button>
+        <button type="button"
+                class="btn-close border-0 shadow-none"
+                data-bs-dismiss="alert">
+        </button>
 
-        </div>
+    </div>
 
     {% endfor %}
 
 </div>
+
+<!-- ================= PAGE CONTENT ================= -->
+
 {% block content %}
 
 {% endblock %}
+
+<!-- ================= SCRIPTS ================= -->
 
 {% block script %}
 
@@ -136,12 +181,12 @@
 
     }, 3000);
 
-
 </script>
 
 {% endblock %}
 
-
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
